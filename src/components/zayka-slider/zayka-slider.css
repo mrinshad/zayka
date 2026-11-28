@@ -1,0 +1,454 @@
+/* Zayka slider — Blendy spec (blendy.txt) adapted to the Zayka brand. */
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/poppins-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/poppins-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/poppins-700.woff2") format("woff2");
+}
+
+:root {
+  /* Warm, lamp-lit backdrop: saffron behind the pouch, deepening to ember at
+     the edges. The pouch orange (#EE4A02) sits a step redder than all three. */
+  --zk-saffron: #f8a843;
+  --zk-amber: #ee8a26;
+  --zk-ember: #cf5a17;
+  --zk-ink: #b4410f;
+  --zk-bg: var(--zk-ember);
+  --zk-backdrop:
+    var(--zk-grain),
+    radial-gradient(ellipse 62% 70% at 50% 50%, var(--zk-saffron) 0%, var(--zk-amber) 52%, var(--zk-ember) 100%);
+  /* Fine paper grain, baked into the backdrop (no blend layers). */
+  --zk-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .12 0 0 0 0 0 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --zk-ui-shadow: 0 1px 6px rgba(90, 70, 40, 0.18);
+  /* §4: --u is set by script; this is the same desktop formula for first paint. */
+  --u: min(calc(100vw / 1440), calc(100vh / 900));
+  --fy: 0px;
+  --n: clamp(0.5px, min(calc(100vw / 1440), calc(100vh / 900)), 1.3px);
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+::selection {
+  background: #fff;
+  color: var(--zk-ink);
+  text-shadow: none;
+}
+
+body {
+  margin: 0;
+  background: var(--zk-bg);
+  touch-action: pan-y;
+  font-family: Poppins, system-ui, sans-serif;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.zk-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* §5 stage and slides ------------------------------------------------------ */
+
+.zk-stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.zk-stage:active {
+  cursor: grabbing;
+}
+
+/* The leaving slide's edge casts a soft shadow onto the incoming one, so the
+   wipe reads even though every slide shares one backdrop. Driven by engine. */
+.zk-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 120px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, rgba(110, 32, 0, 0.26), rgba(110, 32, 0, 0.1) 30%, transparent);
+  will-change: transform, opacity;
+}
+
+.zk-slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--zk-backdrop);
+  visibility: hidden;
+}
+.zk-slide.is-current {
+  visibility: visible;
+  z-index: 2;
+}
+.zk-slide.is-next {
+  visibility: visible;
+  z-index: 1;
+}
+
+.zk-frame {
+  position: absolute;
+  left: calc(50% - 720 * var(--u));
+  top: calc(50% - 450 * var(--u) + var(--fy));
+  width: calc(1440 * var(--u));
+  height: calc(900 * var(--u));
+}
+
+.zk-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+/* §5.1 word */
+.zk-word {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: calc(445 * var(--u));
+  line-height: 1;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  color: #fff;
+  top: calc(181 * var(--u));
+  text-shadow: 0 calc(16 * var(--u)) calc(60 * var(--u)) rgba(150, 45, 0, 0.16);
+}
+
+/* §5.2 floor shadows, warmed from the lilac original to sit on amber */
+.zk-shadow {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(110, 40, 0, 0.22), transparent);
+  filter: blur(calc(4 * var(--u)));
+}
+
+/* §5.3 pouch (bottle layer) — never bobs */
+.zk-pouch,
+.zk-piece__img {
+  position: absolute;
+  background-repeat: no-repeat;
+}
+.zk-piece__img {
+  inset: 0;
+}
+/* Grounding: the pouch and the sharp spices float above the floor shadows. */
+.zk-pouch {
+  filter: drop-shadow(0 calc(26 * var(--u)) calc(34 * var(--u)) rgba(115, 30, 0, 0.32))
+    drop-shadow(0 calc(4 * var(--u)) calc(6 * var(--u)) rgba(115, 30, 0, 0.18));
+}
+[data-layer="fruit"] .zk-piece {
+  filter: drop-shadow(0 calc(12 * var(--u)) calc(14 * var(--u)) rgba(110, 32, 0, 0.3));
+}
+
+/* §5.4 pieces: outer = position/size/mirror, inner = crop + bob */
+.zk-piece {
+  position: absolute;
+}
+.zk-piece__img {
+  transform: rotate(var(--r, 0deg));
+  animation: zk-bob 4s ease-in-out infinite alternate;
+}
+.zk-layer--corner .zk-piece {
+  filter: blur(calc(9 * var(--u)));
+}
+
+/* §6 idle motion */
+@keyframes zk-bob {
+  from {
+    transform: translateY(calc(-7 * var(--u))) rotate(calc(var(--r, 0deg) - 3deg));
+  }
+  to {
+    transform: translateY(calc(7 * var(--u))) rotate(calc(var(--r, 0deg) + 3deg));
+  }
+}
+
+/* §5.5 nav -------------------------------------------------------------------- */
+
+.zk-ui {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  text-shadow: var(--zk-ui-shadow);
+}
+.zk-ui a,
+.zk-ui button {
+  pointer-events: auto;
+  background: none;
+  border: 0;
+  color: #fff;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.zk-ui a:focus-visible,
+.zk-ui button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.zk-header {
+  position: absolute;
+  left: calc(50 * var(--n));
+  right: calc(50 * var(--n));
+  top: calc(26 * var(--n));
+  height: calc(50 * var(--n));
+  display: flex;
+  align-items: center;
+}
+
+/* The Zayka mark replaces the Blendy wordmark; it is an image, so it is sized
+   by height and allowed to overhang the 50n row like a tall wordmark. */
+.zk-logo {
+  display: block;
+  line-height: 0;
+}
+.zk-logo img {
+  display: block;
+  height: calc(70 * var(--n));
+  width: auto;
+  filter: drop-shadow(0 1px 6px rgba(90, 70, 40, 0.18));
+}
+
+.zk-tabs {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: calc(30 * var(--n));
+  font-weight: 500;
+  font-size: calc(17 * var(--n));
+  white-space: nowrap;
+}
+.zk-tab {
+  padding: calc(6 * var(--n)) 0;
+  line-height: 1.5;
+  opacity: 0.74;
+  transition: opacity 0.3s ease;
+}
+.zk-tab:hover,
+.zk-tab[aria-current="true"] {
+  opacity: 1;
+}
+
+.zk-underline {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: var(--zk-ui-shadow);
+  transition:
+    transform 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+    width 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.zk-account {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: calc(18 * var(--n));
+  font-weight: 500;
+  font-size: calc(17 * var(--n));
+}
+.zk-account a {
+  transition: opacity 0.3s ease;
+}
+.zk-account a:hover {
+  opacity: 0.74;
+}
+.zk-sep {
+  opacity: 0.6;
+}
+
+/* §5.6 bottom controls -------------------------------------------------------- */
+
+.zk-ui .zk-shop {
+  position: absolute;
+  left: 50%;
+  bottom: calc(36 * var(--n));
+  transform: translateX(-50%);
+  /* Trailing tracking is cancelled by the extra left padding (0.2em). */
+  padding: calc(13 * var(--n)) calc(34 * var(--n)) calc(13 * var(--n)) calc(34 * var(--n) + 0.2em);
+  font-weight: 600;
+  font-size: calc(17 * var(--n));
+  line-height: 1.5;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  border-radius: 999px;
+  transition:
+    background-color 0.35s cubic-bezier(0.22, 0.8, 0.3, 1),
+    color 0.35s cubic-bezier(0.22, 0.8, 0.3, 1),
+    border-color 0.35s ease;
+}
+.zk-ui .zk-shop:hover {
+  background: #fff;
+  color: var(--zk-ink);
+  text-shadow: none;
+  border-color: #fff;
+}
+
+.zk-ui .zk-arrow {
+  position: absolute;
+  bottom: calc(30 * var(--n));
+  width: calc(52 * var(--n));
+  height: calc(52 * var(--n));
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  border-radius: 50%;
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+.zk-ui .zk-arrow:hover {
+  border-color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.12);
+}
+.zk-arrow svg {
+  transition: translate 0.35s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.zk-arrow--prev:hover svg {
+  translate: -3px 0;
+}
+.zk-arrow--next:hover svg {
+  translate: 3px 0;
+}
+.zk-arrow--prev {
+  left: calc(36 * var(--n));
+}
+.zk-arrow--next {
+  right: calc(36 * var(--n));
+}
+.zk-arrow svg {
+  width: calc(28 * var(--n));
+  height: calc(28 * var(--n));
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 6px rgba(90, 70, 40, 0.18));
+}
+
+/* §8 opening: hidden until the reveal starts (animations then hold the state) */
+@media (prefers-reduced-motion: no-preference) {
+  .zk.is-intro .zk-slide.is-current .zk-layer,
+  .zk.is-intro [data-rise] {
+    opacity: 0;
+  }
+}
+
+/* §10 tablet and mobile -------------------------------------------------------- */
+
+.zk.is-mobile {
+  --n: 1px;
+}
+.zk.is-mobile .zk-header {
+  left: 20px;
+  right: 20px;
+  top: 16px;
+  height: 40px;
+}
+.zk.is-mobile .zk-logo img {
+  height: 46px;
+}
+.zk.is-mobile .zk-account {
+  font-size: 14px;
+  gap: 10px;
+}
+/* Tabs drop to a second row; nine names wrap onto two centred lines. */
+.zk.is-mobile .zk-tabs {
+  position: fixed;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100vw - 24px);
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 14px;
+  row-gap: 0;
+  font-size: 14px;
+}
+@media (max-width: 374px) {
+  .zk.is-mobile .zk-tabs {
+    column-gap: 12px;
+    font-size: 13px;
+  }
+}
+.zk.is-mobile .zk-tab {
+  padding: 6px 2px;
+  min-height: 36px;
+}
+.zk.is-mobile .zk-shop {
+  font-size: 13px;
+  bottom: 18px;
+  padding: 11px 24px 11px calc(24px + 0.2em);
+}
+.zk.is-mobile .zk-arrow {
+  width: 48px;
+  height: 48px;
+  bottom: 12px;
+}
+.zk.is-mobile .zk-arrow--prev {
+  left: 8px;
+}
+.zk.is-mobile .zk-arrow--next {
+  right: 8px;
+}
+.zk.is-mobile .zk-arrow svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* §11 reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .zk-piece__img {
+    animation: none;
+  }
+  .zk-underline,
+  .zk-arrow svg {
+    transition: none;
+  }
+}

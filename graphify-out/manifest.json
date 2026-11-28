@@ -1,0 +1,86 @@
+{
+  "components.json": {
+    "mtime": 1795877944.5596724,
+    "seen": 1795885555.7060459,
+    "ast_hash": "fc5c9e9a7b93eeb2f7b4e1ce0959e4a6",
+    "semantic_hash": "fc5c9e9a7b93eeb2f7b4e1ce0959e4a6"
+  },
+  "eslint.config.mjs": {
+    "mtime": 1795877835.9527566,
+    "seen": 1795885555.7060502,
+    "ast_hash": "dfa1f5f6a7037bf39dc510f30b180002",
+    "semantic_hash": "dfa1f5f6a7037bf39dc510f30b180002"
+  },
+  "next.config.ts": {
+    "mtime": 1795877835.9542406,
+    "seen": 1795885555.706052,
+    "ast_hash": "59ace8843cd0f04a4328b2189aead87b",
+    "semantic_hash": "59ace8843cd0f04a4328b2189aead87b"
+  },
+  "package.json": {
+    "mtime": 1795877962.5060391,
+    "seen": 1795885555.706053,
+    "ast_hash": "7eeddbe664bddc38608137a9a90774df",
+    "semantic_hash": "7eeddbe664bddc38608137a9a90774df"
+  },
+  "src/app/layout.tsx": {
+    "mtime": 1795885234.5201864,
+    "seen": 1795885555.706054,
+    "ast_hash": "393426a57841b999dc577bc33841902e",
+    "semantic_hash": "393426a57841b999dc577bc33841902e"
+  },
+  "src/app/page.tsx": {
+    "mtime": 1795884642.3505294,
+    "seen": 1795885555.706055,
+    "ast_hash": "84d5268ec5b17357cb82eac976bbd6d2",
+    "semantic_hash": "84d5268ec5b17357cb82eac976bbd6d2"
+  },
+  "src/components/ui/button.tsx": {
+    "mtime": 1795877962.837184,
+    "seen": 1795885555.7060559,
+    "ast_hash": "2700bddde0ac66fc6f2fc1b56fcfdc2d",
+    "semantic_hash": "2700bddde0ac66fc6f2fc1b56fcfdc2d"
+  },
+  "src/components/zayka-slider/assets.ts": {
+    "mtime": 1795885508.79484,
+    "seen": 1795885555.7060559,
+    "ast_hash": "5debc51abb123ed94d3f58eeda199966",
+    "semantic_hash": "5debc51abb123ed94d3f58eeda199966"
+  },
+  "src/components/zayka-slider/engine.ts": {
+    "mtime": 1795885508.811776,
+    "seen": 1795885555.706057,
+    "ast_hash": "e3058b586bb129019738ce0346219950",
+    "semantic_hash": "e3058b586bb129019738ce0346219950"
+  },
+  "src/components/zayka-slider/layouts.ts": {
+    "mtime": 1795885533.6143997,
+    "seen": 1795885555.706058,
+    "ast_hash": "54b2db2b338ce2bf2d8b5ef1d642e13a",
+    "semantic_hash": "54b2db2b338ce2bf2d8b5ef1d642e13a"
+  },
+  "src/components/zayka-slider/products.ts": {
+    "mtime": 1795885508.7950394,
+    "seen": 1795885555.706059,
+    "ast_hash": "b49fbe6c37b348ee524bc1c75c7a0b17",
+    "semantic_hash": "b49fbe6c37b348ee524bc1c75c7a0b17"
+  },
+  "src/components/zayka-slider/zayka-slider.tsx": {
+    "mtime": 1795885508.807761,
+    "seen": 1795885555.70606,
+    "ast_hash": "c9bfefb1fc1c4f6d3b50c2b539407b51",
+    "semantic_hash": "c9bfefb1fc1c4f6d3b50c2b539407b51"
+  },
+  "src/lib/utils.ts": {
+    "mtime": 1795877962.8385973,
+    "seen": 1795885555.70606,
+    "ast_hash": "0482d21cfeab8cfcfe44f94927e45afb",
+    "semantic_hash": "0482d21cfeab8cfcfe44f94927e45afb"
+  },
+  "tsconfig.json": {
+    "mtime": 1795877835.9544663,
+    "seen": 1795885555.7060611,
+    "ast_hash": "ee17fd1c97c735e9f3564e3f5251f125",
+    "semantic_hash": "ee17fd1c97c735e9f3564e3f5251f125"
+  }
+}

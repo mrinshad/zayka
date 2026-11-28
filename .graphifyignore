@@ -1,0 +1,16 @@
+# Keep the graph to source + docs; skip binaries and generated output (images would cost vision tokens).
+node_modules/
+.next/
+public/
+graphify-out/
+.claude/
+.impeccable/
+package-lock.json
+next-env.d.ts
+blendy.txt
+*.png
+*.jpg
+*.webp
+*.woff2
+*.ico
+*.svg
