@@ -82,5 +82,149 @@
     "seen": 1795885555.7060611,
     "ast_hash": "ee17fd1c97c735e9f3564e3f5251f125",
     "semantic_hash": "ee17fd1c97c735e9f3564e3f5251f125"
+  },
+  "AGENTS.md": {
+    "mtime": 1795877922.8465266,
+    "seen": 1795886033.8750331,
+    "ast_hash": "c98dbebb744eadc1acc4b9f58bfe0f42",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1795885537.854595,
+    "seen": 1795886033.875034,
+    "ast_hash": "cfc656f1411b3b0f1e54dda49eb97031",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795877835.9524484,
+    "seen": 1795886033.8750348,
+    "ast_hash": "f15aaa42d5d299d091b1171097ea56ad",
+    "semantic_hash": ""
+  },
+  "docs/spec/00-overview.md": {
+    "mtime": 1795885490.3974276,
+    "seen": 1795886033.875036,
+    "ast_hash": "7a5263c76da2d6a1ccfaa2dca89ff582",
+    "semantic_hash": ""
+  },
+  "docs/spec/01-assets.md": {
+    "mtime": 1795885490.3979232,
+    "seen": 1795886033.875037,
+    "ast_hash": "36a48d20a13bcb8fcafd9ec55f7e801f",
+    "semantic_hash": ""
+  },
+  "docs/spec/02-fonts.md": {
+    "mtime": 1795885490.398023,
+    "seen": 1795886033.875038,
+    "ast_hash": "b941a24d3aa66fc2b083822ed23bca8c",
+    "semantic_hash": ""
+  },
+  "docs/spec/03-head-and-colour-tokens.md": {
+    "mtime": 1795885490.3981297,
+    "seen": 1795886033.8750389,
+    "ast_hash": "8a7d51ab63e31cecc8b73b126bd303ce",
+    "semantic_hash": ""
+  },
+  "docs/spec/04-scaling-system.md": {
+    "mtime": 1795885490.398231,
+    "seen": 1795886033.87504,
+    "ast_hash": "86e88992a7783d3725c2ec57e7c8cadb",
+    "semantic_hash": ""
+  },
+  "docs/spec/05-1-the-flavour-word-word-layer.md": {
+    "mtime": 1795885496.9474528,
+    "seen": 1795886033.875041,
+    "ast_hash": "1282960e60052a055a1a0323c0b6c3e9",
+    "semantic_hash": ""
+  },
+  "docs/spec/05-2-floor-shadows-shadow-layer.md": {
+    "mtime": 1795885496.94754,
+    "seen": 1795886033.875042,
+    "ast_hash": "930774c88757fbc5b1ad14b54b9d03d8",
+    "semantic_hash": ""
+  },
+  "docs/spec/05-3-bottle-bottle-layer.md": {
+    "mtime": 1795885496.947615,
+    "seen": 1795886033.875042,
+    "ast_hash": "f328bcb80d59285ffe6a95eee9554abe",
+    "semantic_hash": ""
+  },
+  "docs/spec/05-4-fruit-pieces-fruit-and-corner-layers.md": {
+    "mtime": 1795885496.947708,
+    "seen": 1795886033.8750432,
+    "ast_hash": "612e7f3e99f19fdf9cc33a2546a0f028",
+    "semantic_hash": ""
+  },
+  "docs/spec/05-5-nav-fixed-ui-n-units.md": {
+    "mtime": 1795885496.947794,
+    "seen": 1795886033.875044,
+    "ast_hash": "b415e7287e5d4cbb2e6e8a07120368b9",
+    "semantic_hash": ""
+  },
+  "docs/spec/05-6-bottom-controls-fixed-ui.md": {
+    "mtime": 1795885496.9478712,
+    "seen": 1795886033.875045,
+    "ast_hash": "914cfd6165c5dfccd8b69d254493c8e8",
+    "semantic_hash": ""
+  },
+  "docs/spec/05-dom-and-desktop-measurements.md": {
+    "mtime": 1795885496.9472296,
+    "seen": 1795886033.8750458,
+    "ast_hash": "98ec9f9830321f6e4bede51c6eba4a95",
+    "semantic_hash": ""
+  },
+  "docs/spec/06-idle-motion.md": {
+    "mtime": 1795885490.3984234,
+    "seen": 1795886033.875047,
+    "ast_hash": "32d995661ecc7bbc56ce815ac66b0bd3",
+    "semantic_hash": ""
+  },
+  "docs/spec/07-flavour-change-measured-from-the-referen.md": {
+    "mtime": 1795885490.3985577,
+    "seen": 1795886033.875047,
+    "ast_hash": "1bf1680de58c34de819f9aa23a415795",
+    "semantic_hash": ""
+  },
+  "docs/spec/08-opening-sequence.md": {
+    "mtime": 1795885490.3986425,
+    "seen": 1795886033.875048,
+    "ast_hash": "aa8277baa311ef152d92e433a7861a5a",
+    "semantic_hash": ""
+  },
+  "docs/spec/09-controls.md": {
+    "mtime": 1795885490.3987138,
+    "seen": 1795886033.8750489,
+    "ast_hash": "acd98279d11e7d6696497878f28bce26",
+    "semantic_hash": ""
+  },
+  "docs/spec/10-tablet-and-mobile.md": {
+    "mtime": 1795885490.398786,
+    "seen": 1795886033.87505,
+    "ast_hash": "6a09484968c94d9cc8236dc1b30e8b62",
+    "semantic_hash": ""
+  },
+  "docs/spec/11-reduced-motion.md": {
+    "mtime": 1795885490.3988466,
+    "seen": 1795886033.875051,
+    "ast_hash": "d415f7d2581e43a85e4f2e375a2e3fdb",
+    "semantic_hash": ""
+  },
+  "docs/spec/12-acceptance-checklist.md": {
+    "mtime": 1795885490.3989172,
+    "seen": 1795886033.875052,
+    "ast_hash": "8a8c13e4407e4c9b6c7ed93628d4a229",
+    "semantic_hash": ""
+  },
+  "docs/spec/README.md": {
+    "mtime": 1795885496.9480453,
+    "seen": 1795886033.8750532,
+    "ast_hash": "2b6f6cc5754dbc0d0a5f2946c0e8f801",
+    "semantic_hash": ""
+  },
+  "docs/zayka-decisions.md": {
+    "mtime": 1795885533.6189132,
+    "seen": 1795886033.8750532,
+    "ast_hash": "b2d1f8c4a6baf22b9ce352a5c0f62f8b",
+    "semantic_hash": ""
   }
 }
