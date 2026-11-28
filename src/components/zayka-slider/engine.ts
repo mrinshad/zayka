@@ -7,7 +7,6 @@ const DURATION = 970; // §7
 const AUTOPLAY = 2600; // §9
 const PAUSE = 6000; // §9
 const SWIPE = 45; // §9
-const POUCH_TOP = 136; // design px, matches products.ts
 
 // §7.2 measured coverage table, smoothstep between neighbours.
 const COVER_T = [0, 0.031, 0.134, 0.206, 0.278, 0.34, 0.412, 0.485, 0.546, 0.583, 0.62, 0.69, 0.79, 0.85, 0.93, 1];
@@ -43,7 +42,7 @@ export function initSlider(root: HTMLElement): () => void {
   const stage = root.querySelector<HTMLElement>("[data-stage]")!;
   const slides = Array.from(root.querySelectorAll<HTMLElement>("[data-slide]"));
   const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-tab]"));
-  const bar = root.querySelector<HTMLElement>("[data-underline]")!;
+  const bar = root.querySelector<HTMLElement>("[data-underline]");
   const layersOf = slides.map((s) =>
     LAYERS.map((name) => s.querySelector<HTMLElement>(`[data-layer="${name}"]`)!),
   );
@@ -53,7 +52,7 @@ export function initSlider(root: HTMLElement): () => void {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const cleanups: (() => void)[] = [];
   const on = <K extends keyof WindowEventMap>(
-    t: Window | HTMLElement | Document,
+    t: EventTarget,
     ev: K | string,
     fn: (e: never) => void,
     opts?: AddEventListenerOptions,
@@ -75,20 +74,14 @@ export function initSlider(root: HTMLElement): () => void {
   }
 
   function measure() {
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
+    const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+    const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
     mobile = vw <= 820 || vh > vw;
-    u = mobile ? Math.min(vw / 640, (vh - 200) / 620) : Math.min(vw / FRAME_W, vh / FRAME_H);
+    u = mobile ? Math.min(vw / 600, (vh - 160) / 720) : Math.min(vw / FRAME_W, vh / FRAME_H);
     html.style.setProperty("--u", `${u}px`);
     root.classList.toggle("is-mobile", mobile);
-    // §10: nudge the frame 8px down on mobile — more only if the wrapped tab
-    // rows would otherwise reach the top of the pouch.
-    let fy = 0;
-    if (mobile) {
-      const tabsBottom = tabs.length ? tabs[tabs.length - 1].getBoundingClientRect().bottom : 0;
-      const pouchTop = vh / 2 + (POUCH_TOP - FRAME_H / 2) * u;
-      fy = Math.max(8, Math.ceil(tabsBottom + 12 - pouchTop));
-    }
+    // Neutral vertical offset keeps the central pouch aligned between top & bottom UI.
+    const fy = 0;
     html.style.setProperty("--fy", `${fy}px`);
     layoutWords();
     moveUnderline(current, true);
@@ -128,21 +121,23 @@ export function initSlider(root: HTMLElement): () => void {
     });
   }
 
-  // --- §5.5 underline -------------------------------------------------------
+  // --- §5.5 underline & dot selection ---------------------------------------
   function moveUnderline(i: number, instant = false) {
     const tab = tabs[i];
     if (!tab) return;
-    // --n (§4): 1px on mobile, else clamp(0.5px, min(vw/1440, vh/900), 1.3px).
-    const n = mobile
-      ? 1
-      : Math.min(1.3, Math.max(0.5, Math.min(window.innerWidth / FRAME_W, window.innerHeight / FRAME_H)));
-    const y = tab.offsetTop + tab.offsetHeight + 2 * n;
-    if (instant) bar.style.transition = "none";
-    bar.style.width = `${tab.offsetWidth}px`;
-    bar.style.transform = `translate(${tab.offsetLeft}px, ${y}px)`;
-    if (instant) {
-      void bar.offsetWidth;
-      bar.style.transition = "";
+    if (bar) {
+      // --n (§4): 1px on mobile, else clamp(0.5px, min(vw/1440, vh/900), 1.3px).
+      const n = mobile
+        ? 1
+        : Math.min(1.3, Math.max(0.5, Math.min(window.innerWidth / FRAME_W, window.innerHeight / FRAME_H)));
+      const y = tab.offsetTop + tab.offsetHeight + 2 * n;
+      if (instant) bar.style.transition = "none";
+      bar.style.width = `${tab.offsetWidth}px`;
+      bar.style.transform = `translate(${tab.offsetLeft}px, ${y}px)`;
+      if (instant) {
+        void bar.offsetWidth;
+        bar.style.transition = "";
+      }
     }
     tabs.forEach((t, k) => t.setAttribute("aria-current", k === i ? "true" : "false"));
   }
@@ -268,6 +263,10 @@ export function initSlider(root: HTMLElement): () => void {
   cleanups.push(() => clearInterval(timer));
 
   on(window, "resize", measure);
+  on(window, "orientationchange", measure);
+  if (typeof window !== "undefined" && window.visualViewport) {
+    on(window.visualViewport, "resize", measure);
+  }
 
   // --- §8 opening sequence --------------------------------------------------
   measure();
@@ -303,11 +302,10 @@ export function initSlider(root: HTMLElement): () => void {
       });
       const rise: [string, number][] = [
         ["[data-rise=logo]", 250],
-        ["[data-rise=tabs]", 330],
-        ["[data-rise=account]", 410],
-        ["[data-rise=prev]", 490],
-        ["[data-rise=shop]", 570],
-        ["[data-rise=next]", 650],
+        ["[data-rise=shop]", 330],
+        ["[data-rise=prev]", 410],
+        ["[data-rise=tabs]", 490],
+        ["[data-rise=next]", 570],
       ];
       rise.forEach(([sel, delay]) => {
         const el = root.querySelector<HTMLElement>(sel);

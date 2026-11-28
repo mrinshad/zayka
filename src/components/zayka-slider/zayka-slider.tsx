@@ -96,33 +96,33 @@ export function ZaykaSlider() {
             {/* eslint-disable-next-line @next/next/no-img-element -- spec: plain image, no optimiser */}
             <img src="/images/web/logo.webp" alt="" width={438} height={403} />
           </a>
-          <nav className="zk-tabs" data-tabs data-rise="tabs" aria-label="Masalas">
-            {PRODUCTS.map((p, i) => (
-              <button
-                key={p.id}
-                type="button"
-                className="zk-tab"
-                data-tab
-                aria-label={p.name}
-                aria-current={i === 0 ? "true" : "false"}
-              >
-                {p.word}
-              </button>
-            ))}
-            <span className="zk-underline" data-underline aria-hidden />
-          </nav>
-          <div className="zk-account" data-rise="account">
-            <a href="#">Cart</a>
-            <span className="zk-sep" aria-hidden>
-              |
-            </span>
-            <a href="#">Register</a>
-          </div>
+          <a
+            href="https://wa.me/919633928008"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="zk-shop"
+            data-rise="shop"
+            aria-label="Shop now on WhatsApp (opens in a new tab)"
+          >
+            SHOP NOW
+          </a>
         </header>
 
-        <a href="#" className="zk-shop" data-rise="shop">
-          SHOP NOW
-        </a>
+        <nav className="zk-dots" data-tabs data-rise="tabs" aria-label="Masalas">
+          {PRODUCTS.map((p, i) => (
+            <button
+              key={p.id}
+              type="button"
+              className="zk-dot"
+              data-tab
+              aria-label={p.name}
+              aria-current={i === 0 ? "true" : "false"}
+            >
+              <span className="zk-dot__indicator" aria-hidden />
+            </button>
+          ))}
+        </nav>
+
         <button type="button" className="zk-arrow zk-arrow--prev" data-prev data-rise="prev" aria-label="Previous masala">
           <svg viewBox="0 0 28 28" aria-hidden>
             <path d="M24 14H4 M12 6l-8 8 8 8" />

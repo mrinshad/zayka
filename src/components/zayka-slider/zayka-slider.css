@@ -216,6 +216,7 @@ body {
   text-decoration: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 .zk-ui a:focus-visible,
 .zk-ui button:focus-visible {
@@ -226,12 +227,13 @@ body {
 
 .zk-header {
   position: absolute;
-  left: calc(50 * var(--n));
-  right: calc(50 * var(--n));
-  top: calc(26 * var(--n));
+  left: max(calc(50 * var(--n)), env(safe-area-inset-left));
+  right: max(calc(50 * var(--n)), env(safe-area-inset-right));
+  top: max(calc(26 * var(--n)), env(safe-area-inset-top));
   height: calc(50 * var(--n));
   display: flex;
   align-items: center;
+  justify-content: space-between;
 }
 
 /* The Zayka mark replaces the Blendy wordmark; it is an image, so it is sized
@@ -247,90 +249,94 @@ body {
   filter: drop-shadow(0 1px 6px rgba(90, 70, 40, 0.18));
 }
 
-.zk-tabs {
+/* Navigation dots */
+.zk-dots {
   position: absolute;
   left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  display: flex;
-  gap: calc(30 * var(--n));
-  font-weight: 500;
-  font-size: calc(17 * var(--n));
-  white-space: nowrap;
-}
-.zk-tab {
-  padding: calc(6 * var(--n)) 0;
-  line-height: 1.5;
-  opacity: 0.74;
-  transition: opacity 0.3s ease;
-}
-.zk-tab:hover,
-.zk-tab[aria-current="true"] {
-  opacity: 1;
-}
-
-.zk-underline {
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 2px;
-  border-radius: 2px;
-  background: #fff;
-  box-shadow: var(--zk-ui-shadow);
-  transition:
-    transform 0.6s cubic-bezier(0.65, 0, 0.35, 1),
-    width 0.6s cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-.zk-account {
-  margin-left: auto;
+  bottom: max(calc(32 * var(--n)), calc(20px + env(safe-area-inset-bottom)));
+  transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: calc(18 * var(--n));
-  font-weight: 500;
-  font-size: calc(17 * var(--n));
-}
-.zk-account a {
-  transition: opacity 0.3s ease;
-}
-.zk-account a:hover {
-  opacity: 0.74;
-}
-.zk-sep {
-  opacity: 0.6;
+  gap: calc(10 * var(--n));
+  padding: 0;
+  z-index: 10;
 }
 
-/* §5.6 bottom controls -------------------------------------------------------- */
+.zk-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(24 * var(--n));
+  height: calc(24 * var(--n));
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: transparent;
+  transition: transform 0.25s ease;
+}
 
-.zk-ui .zk-shop {
-  position: absolute;
-  left: 50%;
-  bottom: calc(36 * var(--n));
-  transform: translateX(-50%);
-  /* Trailing tracking is cancelled by the extra left padding (0.2em). */
-  padding: calc(13 * var(--n)) calc(34 * var(--n)) calc(13 * var(--n)) calc(34 * var(--n) + 0.2em);
+.zk-dot:hover {
+  transform: scale(1.2);
+}
+
+.zk-dot__indicator {
+  display: block;
+  width: calc(8 * var(--n));
+  height: calc(8 * var(--n));
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition:
+    width 0.35s cubic-bezier(0.22, 0.8, 0.3, 1),
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.zk-dot:hover .zk-dot__indicator {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.zk-dot[aria-current="true"] {
+  width: calc(28 * var(--n));
+}
+.zk-dot[aria-current="true"] .zk-dot__indicator {
+  width: calc(22 * var(--n));
+  background: #ffffff;
+  box-shadow: 0 0 calc(8 * var(--n)) rgba(255, 255, 255, 0.75), 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.zk-header .zk-shop {
+  margin-left: auto;
+  padding: calc(10 * var(--n)) calc(24 * var(--n)) calc(10 * var(--n)) calc(24 * var(--n) + 0.15em);
   font-weight: 600;
-  font-size: calc(17 * var(--n));
-  line-height: 1.5;
-  letter-spacing: 0.2em;
+  font-size: calc(14 * var(--n));
+  line-height: 1.4;
+  letter-spacing: 0.18em;
   white-space: nowrap;
   border: 1.5px solid rgba(255, 255, 255, 0.78);
   border-radius: 999px;
+  background: transparent;
+  color: #fff;
   transition:
     background-color 0.35s cubic-bezier(0.22, 0.8, 0.3, 1),
     color 0.35s cubic-bezier(0.22, 0.8, 0.3, 1),
-    border-color 0.35s ease;
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.2s ease;
 }
-.zk-ui .zk-shop:hover {
+
+.zk-header .zk-shop:hover {
   background: #fff;
   color: var(--zk-ink);
   text-shadow: none;
   border-color: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
 }
 
 .zk-ui .zk-arrow {
   position: absolute;
-  bottom: calc(30 * var(--n));
+  bottom: max(calc(30 * var(--n)), calc(18px + env(safe-area-inset-bottom)));
   width: calc(52 * var(--n));
   height: calc(52 * var(--n));
   display: grid;
@@ -356,10 +362,10 @@ body {
   translate: 3px 0;
 }
 .zk-arrow--prev {
-  left: calc(36 * var(--n));
+  left: max(calc(36 * var(--n)), calc(16px + env(safe-area-inset-left)));
 }
 .zk-arrow--next {
-  right: calc(36 * var(--n));
+  right: max(calc(36 * var(--n)), calc(16px + env(safe-area-inset-right)));
 }
 .zk-arrow svg {
   width: calc(28 * var(--n));
@@ -383,63 +389,85 @@ body {
 /* §10 tablet and mobile -------------------------------------------------------- */
 
 .zk.is-mobile {
-  --n: 1px;
+  --n: clamp(0.85px, calc(100vw / 400), 1px);
 }
 .zk.is-mobile .zk-header {
-  left: 20px;
-  right: 20px;
-  top: 16px;
+  left: max(16px, env(safe-area-inset-left));
+  right: max(16px, env(safe-area-inset-right));
+  top: max(14px, env(safe-area-inset-top));
   height: 40px;
 }
 .zk.is-mobile .zk-logo img {
-  height: 46px;
+  height: 38px;
 }
-.zk.is-mobile .zk-account {
-  font-size: 14px;
-  gap: 10px;
+.zk.is-mobile .zk-dots {
+  bottom: max(18px, calc(12px + env(safe-area-inset-bottom)));
+  gap: 6px;
+  padding: 0;
+  max-width: calc(100vw - 110px);
 }
-/* Tabs drop to a second row; nine names wrap onto two centred lines. */
-.zk.is-mobile .zk-tabs {
-  position: fixed;
-  top: 52px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: calc(100vw - 24px);
-  flex-wrap: wrap;
-  justify-content: center;
-  column-gap: 14px;
-  row-gap: 0;
-  font-size: 14px;
+.zk.is-mobile .zk-dot {
+  width: 18px;
+  height: 24px;
 }
-@media (max-width: 374px) {
-  .zk.is-mobile .zk-tabs {
-    column-gap: 12px;
-    font-size: 13px;
-  }
+.zk.is-mobile .zk-dot__indicator {
+  width: 5px;
+  height: 5px;
 }
-.zk.is-mobile .zk-tab {
-  padding: 6px 2px;
-  min-height: 36px;
+.zk.is-mobile .zk-dot[aria-current="true"] {
+  width: 22px;
+}
+.zk.is-mobile .zk-dot[aria-current="true"] .zk-dot__indicator {
+  width: 14px;
 }
 .zk.is-mobile .zk-shop {
-  font-size: 13px;
-  bottom: 18px;
-  padding: 11px 24px 11px calc(24px + 0.2em);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  padding: 8px 16px 8px calc(16px + 0.12em);
+}
+@media (max-width: 380px) {
+  .zk.is-mobile .zk-dots {
+    bottom: max(14px, calc(8px + env(safe-area-inset-bottom)));
+    gap: 4px;
+    padding: 0;
+    max-width: calc(100vw - 90px);
+  }
+  .zk.is-mobile .zk-dot {
+    width: 14px;
+    height: 20px;
+  }
+  .zk.is-mobile .zk-dot[aria-current="true"] {
+    width: 18px;
+  }
+  .zk.is-mobile .zk-dot__indicator {
+    width: 4px;
+    height: 4px;
+  }
+  .zk.is-mobile .zk-dot[aria-current="true"] .zk-dot__indicator {
+    width: 11px;
+  }
+  .zk.is-mobile .zk-shop {
+    font-size: 10px;
+    padding: 6px 12px 6px calc(12px + 0.12em);
+  }
 }
 .zk.is-mobile .zk-arrow {
-  width: 48px;
-  height: 48px;
-  bottom: 12px;
+  width: 44px;
+  height: 44px;
+  bottom: max(14px, calc(8px + env(safe-area-inset-bottom)));
 }
 .zk.is-mobile .zk-arrow--prev {
-  left: 8px;
+  left: max(12px, env(safe-area-inset-left));
 }
 .zk.is-mobile .zk-arrow--next {
-  right: 8px;
+  right: max(12px, env(safe-area-inset-right));
 }
 .zk.is-mobile .zk-arrow svg {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
+}
+.zk.is-mobile .zk-layer--corner {
+  opacity: 0.5;
 }
 
 /* §11 reduced motion */
@@ -447,7 +475,8 @@ body {
   .zk-piece__img {
     animation: none;
   }
-  .zk-underline,
+  .zk-dot__indicator,
+  .zk-dot,
   .zk-arrow svg {
     transition: none;
   }
