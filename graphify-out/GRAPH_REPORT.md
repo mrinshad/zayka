@@ -1,7 +1,7 @@
 # Graph Report - zayka  (2026-11-28)
 
 ## Corpus Check
-- 38 files · ~8,628 words
+- 38 files · ~8,595 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 3, .css 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `21357ef0`
+- Built from commit: `621b513b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23,8 +23,9 @@
 - compilerOptions
 - engine.ts
 - layout.tsx
-- scripts
 - Zayka adaptation — decisions
+- README.md
+- AGENTS.md
 - 00-overview.md
 - 01-assets.md
 - 02-fonts.md
@@ -44,31 +45,30 @@
 - 10-tablet-and-mobile.md
 - 11-reduced-motion.md
 - 12-acceptance-checklist.md
-- README.md
 
 ## God Nodes (most connected - your core abstractions)
 1. `compilerOptions` - 16 edges
 2. `initSlider()` - 9 edges
 3. `go()` - 7 edges
 4. `ZaykaSlider()` - 7 edges
-5. `Zayka adaptation — decisions` - 6 edges
-6. `aliases` - 6 edges
-7. `tailwind` - 6 edges
+5. `aliases` - 6 edges
+6. `tailwind` - 6 edges
+7. `Zayka adaptation — decisions` - 6 edges
 8. `cropStyle()` - 5 edges
 9. `scripts` - 5 edges
-10. `Zayka — project map` - 4 edges
+10. `PieceEl()` - 4 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Zayka — project map` --references--> `cropStyle()`  [INFERRED]
   CLAUDE.md → src/components/zayka-slider/assets.ts
 - `Zayka — project map` --references--> `place()`  [INFERRED]
   CLAUDE.md → src/components/zayka-slider/layouts.ts
-- `Home()` --calls--> `ZaykaSlider()`  [EXTRACTED]
-  src/app/page.tsx → src/components/zayka-slider/zayka-slider.tsx
 - `ZaykaSlider()` --calls--> `initSlider()`  [EXTRACTED]
   src/components/zayka-slider/zayka-slider.tsx → src/components/zayka-slider/engine.ts
-- `pouch()` --calls--> `sheet`  [EXTRACTED]
-  src/components/zayka-slider/products.ts → src/components/zayka-slider/assets.ts
+- `Home()` --calls--> `ZaykaSlider()`  [EXTRACTED]
+  src/app/page.tsx → src/components/zayka-slider/zayka-slider.tsx
+- `PieceEl()` --calls--> `cropStyle()`  [EXTRACTED]
+  src/components/zayka-slider/zayka-slider.tsx → src/components/zayka-slider/assets.ts
 
 ## Import Cycles
 - None detected.
@@ -103,11 +103,11 @@ Nodes (14): clamp01(), cover(), COVER_C, COVER_T, easeOutQuad(), FACTOR, initSli
 Cohesion: 0.22
 Nodes (5): nextConfig, next@16.4.6, next, metadata, viewport
 
-### Community 7 - "scripts"
+### Community 7 - "Zayka adaptation — decisions"
 Cohesion: 0.40
 Nodes (5): scripts, build, dev, lint, start
 
-### Community 8 - "Zayka adaptation — decisions"
+### Community 8 - "README.md"
 Cohesion: 0.29
 Nodes (6): Assets pipeline, Brand, Deliberate deviations from the Blendy spec, Ingredients, Products (slide order), Zayka adaptation — decisions
 
